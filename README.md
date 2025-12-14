@@ -1,40 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EESBO Admin Platform
 
-## Getting Started
+Административная панель для управления площадками, мероприятиями и сессиями EESBO.
 
-First, run the development server:
+## Технологии
+
+- **Next.js 15** - React фреймворк
+- **TypeScript** - типизация
+- **Tailwind CSS** - стилизация
+- **Recharts** - графики и аналитика
+- **Radix UI** - UI компоненты
+
+## Быстрый старт
+
+### Установка зависимостей
+
+```bash
+npm install
+```
+
+### Запуск dev-сервера
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-> Примечание: в dev отключены sourcemaps через `next.config.ts`, чтобы обойти
+> **Примечание**: В dev режиме отключены sourcemaps через `next.config.ts`, чтобы обойти
 > ошибку `Invalid source map. Only conformant source maps can be used to find the original code`.
 > Сборка/продакшн (`npm run build` / `npm run start`) остаются без изменений.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3000](http://localhost:3000) в браузере.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Сборка для продакшна
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Структура проекта
 
-To learn more about Next.js, take a look at the following resources:
+```
+eesbo-admin/
+├── app/                    # Next.js App Router
+│   ├── api/               # API routes
+│   ├── events/            # Страницы мероприятий
+│   ├── sessions/          # Страницы сессий
+│   ├── venues/            # Страницы площадок
+│   └── ...
+├── components/            # React компоненты
+│   ├── events/           # Компоненты мероприятий
+│   ├── sessions/         # Компоненты сессий
+│   ├── venues/           # Компоненты площадок
+│   └── ui/               # UI kit (Radix UI)
+└── lib/                  # Утилиты и типы
+    ├── types/            # TypeScript типы
+    └── mock/             # Mock данные
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Git Workflow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Ветки
 
-## Deploy on Vercel
+- `main` - стабильная версия для продакшна
+- `develop` - основная ветка разработки
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Основные команды
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# Проверить статус
+git status
+
+# Добавить изменения
+git add .
+
+# Создать коммит
+git commit -m "Описание изменений"
+
+# Переключиться на ветку develop
+git checkout develop
+
+# Создать новую feature ветку
+git checkout -b feature/название-фичи
+
+# Слить изменения
+git merge feature/название-фичи
+
+# Посмотреть историю
+git log --oneline --graph --all
+```
+
+### Рекомендуемый процесс разработки
+
+1. Переключитесь на `develop`: `git checkout develop`
+2. Создайте feature ветку: `git checkout -b feature/new-feature`
+3. Внесите изменения и коммитьте: `git commit -m "Add new feature"`
+4. Переключитесь обратно на `develop`: `git checkout develop`
+5. Слейте изменения: `git merge feature/new-feature`
+6. Удалите feature ветку: `git branch -d feature/new-feature`
+
+## Полезные ссылки
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Tailwind CSS](https://tailwindcss.com/docs)
+- [Radix UI](https://www.radix-ui.com/)
+- [Recharts](https://recharts.org/)
